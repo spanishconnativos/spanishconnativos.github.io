@@ -1,0 +1,246 @@
+// Public catalog metadata. Prices and dates live in workbooks-pricing.js.
+window.SCN_WORKBOOKS = [
+  {
+    "id": "A1-EP01",
+    "level": "A1",
+    "collection": "listening",
+    "number": 1,
+    "pages": 8,
+    "title": {
+      "en": "My First Day in Mexico",
+      "es": "Mi primer día en México"
+    },
+    "subtitle": {
+      "en": "Real-Life Mexican Spanish Listening Practice",
+      "es": "Comprensión auditiva en situaciones reales"
+    },
+    "description": {
+      "en": "Meet David on his first day in Mexico. Practice greetings, ordering coffee and asking for directions in simple, everyday Spanish.",
+      "es": "Acompaña a David en su primer día en México. Practica saludos, cómo pedir un café y pedir direcciones con español cotidiano y sencillo."
+    },
+    "cover": "assets/workbooks/a1-ep01-cover.webp",
+    "preview": "assets/workbooks/a1-ep01-preview.webp",
+    "features": {
+      "en": [
+        "Bilingual vocabulary and the complete story transcript",
+        "Listening comprehension and answer key",
+        "Grammar and real-life speaking practice"
+      ],
+      "es": [
+        "Vocabulario bilingüe y transcripción completa de la historia",
+        "Comprensión auditiva y respuestas",
+        "Gramática y práctica de conversación"
+      ]
+    }
+  },
+  {
+    "id": "A1-READ-V01",
+    "level": "A1",
+    "collection": "reading",
+    "number": 1,
+    "pages": 54,
+    "title": {
+      "en": "Mexican Spanish in Context - A1",
+      "es": "Español mexicano en contexto - A1"
+    },
+    "subtitle": {
+      "en": "Reading & Conversation · Student Edition · Vol. 1",
+      "es": "Lectura y conversación · Edición del estudiante · Vol. 1"
+    },
+    "description": {
+      "en": "Eight illustrated units to practise greetings, ordering food, market shopping, your family, a hotel stay, directions and daily routines.",
+      "es": "Ocho unidades ilustradas para practicar saludos, comida, compras, familia, hotel, direcciones y rutinas diarias."
+    },
+    "cover": "assets/workbooks/a1-reading-vol01-cover.webp",
+    "preview": "assets/workbooks/a1-reading-vol01-preview.webp",
+    "features": {
+      "en": [
+        "8 illustrated units and 48 reading-comprehension questions",
+        "96 vocabulary entries across 8 units, with English translations",
+        "64 focused grammar items plus open practice",
+        "Speaking and writing tasks, cultural notes, answer key and bilingual glossary"
+      ],
+      "es": [
+        "8 unidades ilustradas y 48 preguntas de comprensión",
+        "96 entradas de vocabulario distribuidas en ocho unidades, con traducción al inglés",
+        "64 ejercicios gramaticales guiados y práctica abierta",
+        "Conversación, escritura, notas culturales, solucionario y glosario bilingüe"
+      ]
+    }
+  },
+  {
+    "id": "A2-READ-V01",
+    "level": "A2",
+    "collection": "reading",
+    "number": 1,
+    "pages": 54,
+    "title": {
+      "en": "Mexican Spanish in Context - A2",
+      "es": "Español mexicano en contexto - A2"
+    },
+    "subtitle": {
+      "en": "Reading & Conversation · Student Edition · Vol. 1",
+      "es": "Lectura y conversación · Edición del estudiante · Vol. 1"
+    },
+    "description": {
+      "en": "Eight illustrated units on directions, descriptions, feelings, past experiences, future plans, comparisons and Mexican traditions.",
+      "es": "Ocho unidades ilustradas sobre direcciones, descripciones, estados de ánimo, experiencias pasadas, planes, comparaciones y tradiciones mexicanas."
+    },
+    "cover": "assets/workbooks/a2-reading-vol01-cover.webp",
+    "preview": "assets/workbooks/a2-reading-vol01-preview.webp",
+    "features": {
+      "en": [
+        "8 illustrated units and 48 reading-comprehension questions",
+        "96 vocabulary entries across 8 units, with English translations",
+        "64 focused grammar items plus open practice",
+        "Speaking and writing tasks, cultural notes, answer key and bilingual glossary"
+      ],
+      "es": [
+        "8 unidades ilustradas y 48 preguntas de comprensión",
+        "96 entradas de vocabulario distribuidas en ocho unidades, con traducción al inglés",
+        "64 ejercicios gramaticales guiados y práctica abierta",
+        "Conversación, escritura, notas culturales, solucionario y glosario bilingüe"
+      ]
+    }
+  },
+  {
+    "id": "B1-READ-V01",
+    "level": "B1",
+    "collection": "reading",
+    "number": 1,
+    "pages": 62,
+    "title": {
+      "en": "Mexican Spanish in Context - B1",
+      "es": "Español mexicano en contexto - B1"
+    },
+    "subtitle": {
+      "en": "Reading & Conversation · Student Edition · Vol. 1",
+      "es": "Lectura y conversación · Edición del estudiante · Vol. 1"
+    },
+    "description": {
+      "en": "Eight units on family traditions, posadas, Oaxaca, birthdays, Día de Muertos, tianguis and Guanajuato.",
+      "es": "Ocho unidades sobre tradiciones familiares, posadas, Oaxaca, cumpleaños, Día de Muertos, tianguis y Guanajuato."
+    },
+    "cover": "assets/workbooks/b1-reading-vol01-cover.webp",
+    "preview": "assets/workbooks/b1-reading-vol01-preview.webp",
+    "features": {
+      "en": [
+        "8 units and 48 reading comprehension questions",
+        "96 vocabulary entries across 8 units, with English translations",
+        "64 structured grammar activities and open practice",
+        "Speaking and dedicated writing pages, answer key and glossary"
+      ],
+      "es": [
+        "8 unidades y 48 preguntas de comprensión",
+        "96 entradas de vocabulario distribuidas en 8 unidades con traducción al inglés",
+        "64 actividades gramaticales estructuradas y práctica abierta",
+        "Conversación, páginas de escritura, solucionario y glosario bilingüe"
+      ]
+    }
+  },
+  {
+    "id": "B2-READ-V01",
+    "level": "B2",
+    "collection": "reading",
+    "number": 1,
+    "pages": 62,
+    "title": {
+      "en": "Mexican Spanish in Context - B2",
+      "es": "Español mexicano en contexto - B2"
+    },
+    "subtitle": {
+      "en": "Reading & Conversation · Student Edition · Vol. 1",
+      "es": "Lectura y conversación · Edición del estudiante · Vol. 1"
+    },
+    "description": {
+      "en": "Eight units on artisan fairs, cultural heritage, urban change, maize, future traditions and migration.",
+      "es": "Ocho unidades sobre ferias artesanales, patrimonio, cambio urbano, maíz, futuro de las tradiciones y migración."
+    },
+    "cover": "assets/workbooks/b2-reading-vol01-cover.webp",
+    "preview": "assets/workbooks/b2-reading-vol01-preview.webp",
+    "features": {
+      "en": [
+        "8 units and 48 reading comprehension questions",
+        "96 vocabulary entries across 8 units, with English translations",
+        "64 structured grammar activities and open practice",
+        "Speaking and dedicated writing pages, answer key and glossary"
+      ],
+      "es": [
+        "8 unidades y 48 preguntas de comprensión",
+        "96 entradas de vocabulario distribuidas en 8 unidades con traducción al inglés",
+        "64 actividades gramaticales estructuradas y práctica abierta",
+        "Conversación, páginas de escritura, solucionario y glosario bilingüe"
+      ]
+    }
+  },
+  {
+    "id": "C1-READ-V01",
+    "level": "C1",
+    "collection": "reading",
+    "number": 1,
+    "pages": 62,
+    "title": {
+      "en": "Mexican Spanish in Context - C1",
+      "es": "Español mexicano en contexto - C1"
+    },
+    "subtitle": {
+      "en": "Reading & Conversation · Student Edition · Vol. 1",
+      "es": "Lectura y conversación · Edición del estudiante · Vol. 1"
+    },
+    "description": {
+      "en": "Eight units on community projects, subjunctive, concessions, reported speech and nuanced argumentation.",
+      "es": "Ocho unidades sobre proyectos comunitarios, subjuntivo, concesión, estilo indirecto y argumentación matizada."
+    },
+    "cover": "assets/workbooks/c1-reading-vol01-cover.webp",
+    "preview": "assets/workbooks/c1-reading-vol01-preview.webp",
+    "features": {
+      "en": [
+        "8 units and 48 reading comprehension questions",
+        "96 vocabulary entries across 8 units, with English translations",
+        "64 structured grammar activities and open practice",
+        "Speaking and dedicated writing pages, answer key and glossary"
+      ],
+      "es": [
+        "8 unidades y 48 preguntas de comprensión",
+        "96 entradas de vocabulario distribuidas en 8 unidades con traducción al inglés",
+        "64 actividades gramaticales estructuradas y práctica abierta",
+        "Conversación, páginas de escritura, solucionario y glosario bilingüe"
+      ]
+    }
+  },
+  {
+    "id": "C2-READ-V01",
+    "level": "C2",
+    "collection": "reading",
+    "number": 1,
+    "pages": 62,
+    "title": {
+      "en": "Mexican Spanish in Context - C2",
+      "es": "Español mexicano en contexto - C2"
+    },
+    "subtitle": {
+      "en": "Reading & Conversation · Student Edition · Vol. 1",
+      "es": "Lectura y conversación · Edición del estudiante · Vol. 1"
+    },
+    "description": {
+      "en": "Eight units on critical reading, comparisons, register, evidentiality and precise, sophisticated argumentation.",
+      "es": "Ocho unidades sobre lectura crítica, comparación, registro, evidencialidad y argumentación precisa."
+    },
+    "cover": "assets/workbooks/c2-reading-vol01-cover.webp",
+    "preview": "assets/workbooks/c2-reading-vol01-preview.webp",
+    "features": {
+      "en": [
+        "8 units and 48 reading comprehension questions",
+        "96 vocabulary entries across 8 units, with English translations",
+        "64 structured grammar activities and open practice",
+        "Speaking and dedicated writing pages, answer key and glossary"
+      ],
+      "es": [
+        "8 unidades y 48 preguntas de comprensión",
+        "96 entradas de vocabulario distribuidas en 8 unidades con traducción al inglés",
+        "64 actividades gramaticales estructuradas y práctica abierta",
+        "Conversación, páginas de escritura, solucionario y glosario bilingüe"
+      ]
+    }
+  }
+];

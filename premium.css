@@ -3,3 +3,10 @@
 
 /* Show the complete immersion photograph without cropping */
 .immersion-photo img { object-fit: contain; background: #f8f6f1; }
+
+/* Workbook Library: fit the expanded site navigation. */
+@media(min-width:1031px){.nav-content{gap:14px}.logo img{width:140px}.nav-items{gap:12px}.nav-items a{font-size:11px}.nav-cta{padding:13px 16px}}
+@media(max-width:1030px){.nav-content{min-height:72px;flex-wrap:wrap}.logo img{width:130px;height:60px}.menu-toggle{display:block;margin-left:auto;background:transparent;border:1px solid #d7dce2;padding:9px 13px;font-size:13px;font-weight:700;color:var(--navy);cursor:pointer}.nav-items{display:none;order:5;width:100%;margin:0;padding:10px 0 20px;flex-direction:column;align-items:flex-start;gap:16px}.nav-items.open{display:flex}.nav-cta{display:none}}
+.nav-items .workbook-nav{font-weight:800}.nav-items .workbook-nav[aria-current="page"]{color:#9b1761;border-bottom:2px solid #d91470;padding-bottom:4px}
+
+.home-bookshelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center;padding:22px 12px;background:#ece9e0;border-radius:8px}.home-bookshelf img{width:100%;height:auto;aspect-ratio:850/1100;object-fit:contain;box-shadow:0 9px 17px #0a214433}
