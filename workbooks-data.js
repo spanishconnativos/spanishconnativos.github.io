@@ -34,6 +34,39 @@ window.SCN_WORKBOOKS = [
     }
   },
   {
+    "id": "A1-EP02",
+    "level": "A1",
+    "collection": "listening",
+    "number": 2,
+    "pages": 8,
+    "title": {
+      "en": "David at a Mexican Market",
+      "es": "David en el mercado"
+    },
+    "subtitle": {
+      "en": "Real-Life Mexican Spanish Listening Practice",
+      "es": "Comprensión auditiva en situaciones reales"
+    },
+    "description": {
+      "en": "Join David on his second day in Mexico as he shops at a traditional market. Practise asking prices, requesting quantities and paying in Mexican Spanish.",
+      "es": "Acompaña a David en su segundo día en México mientras compra en un mercado. Practica cómo preguntar precios, pedir cantidades y pagar en español mexicano."
+    },
+    "cover": "assets/workbooks/a1-ep02-cover.webp",
+    "preview": "assets/workbooks/a1-ep02-preview.webp",
+    "features": {
+      "en": [
+        "12 bilingual vocabulary entries and the complete story transcript",
+        "Listening comprehension, grammar and answer key",
+        "Real-life market dialogue, price-list exercises and speaking and writing practice"
+      ],
+      "es": [
+        "12 entradas de vocabulario bilingüe y transcripción completa de la historia",
+        "Comprensión auditiva, gramática y solucionario",
+        "Diálogo de mercado, ejercicios de precios y práctica oral y escrita"
+      ]
+    }
+  },
+  {
     "id": "A1-READ-V01",
     "level": "A1",
     "collection": "reading",
