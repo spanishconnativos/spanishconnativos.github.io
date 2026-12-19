@@ -277,3 +277,151 @@ window.SCN_WORKBOOKS = [
     }
   }
 ];
+
+// Survival Guide volumes: prepared on request; confirmed delivery before payment.
+window.SCN_SURVIVAL_WORKBOOKS = [
+  {
+    "id": "SURVIVAL-V01",
+    "collection": "survival",
+    "level": "A1-A2",
+    "levels": [
+      "A1",
+      "A2"
+    ],
+    "number": 1,
+    "status": "on-request",
+    "title": {
+      "en": "At the Restaurant",
+      "es": "En el restaurante"
+    },
+    "description": {
+      "en": "Order food, ask for prices and pay with confidence.",
+      "es": "Pide comida, pregunta precios y paga con confianza."
+    },
+    "subtitle": {
+      "en": "PDF workbook + MP3 audio",
+      "es": "Cuadernillo PDF + audios MP3"
+    },
+    "cover": "assets/workbooks/survival-vol01-restaurant-cover.webp"
+  },
+  {
+    "id": "SURVIVAL-V02",
+    "collection": "survival",
+    "level": "A1-A2",
+    "levels": [
+      "A1",
+      "A2"
+    ],
+    "number": 2,
+    "status": "on-request",
+    "title": {
+      "en": "At the Doctor’s Office",
+      "es": "En el consultorio médico"
+    },
+    "description": {
+      "en": "Describe symptoms and understand common questions at a medical appointment.",
+      "es": "Describe cómo te sientes y comprende preguntas durante una consulta médica."
+    },
+    "subtitle": {
+      "en": "PDF workbook + MP3 audio",
+      "es": "Cuadernillo PDF + audios MP3"
+    },
+    "cover": "assets/workbooks/survival-vol02-doctor-cover.webp"
+  },
+  {
+    "id": "SURVIVAL-V03",
+    "collection": "survival",
+    "level": "A1-A2",
+    "levels": [
+      "A1",
+      "A2"
+    ],
+    "number": 3,
+    "status": "on-request",
+    "title": {
+      "en": "Shopping in Mexico",
+      "es": "De compras en México"
+    },
+    "description": {
+      "en": "Ask about prices, quantities and products at a local Mexican market.",
+      "es": "Pregunta precios, cantidades y productos en un mercado mexicano."
+    },
+    "subtitle": {
+      "en": "PDF workbook + MP3 audio",
+      "es": "Cuadernillo PDF + audios MP3"
+    },
+    "cover": "assets/workbooks/survival-vol03-shopping-cover.webp"
+  },
+  {
+    "id": "SURVIVAL-V04",
+    "collection": "survival",
+    "level": "A1-A2",
+    "levels": [
+      "A1",
+      "A2"
+    ],
+    "number": 4,
+    "status": "on-request",
+    "title": {
+      "en": "Travel & Transportation",
+      "es": "Viajes y transporte"
+    },
+    "description": {
+      "en": "Ask for directions, buy tickets and get around in Mexico.",
+      "es": "Pide direcciones, compra boletos y muévete por México."
+    },
+    "subtitle": {
+      "en": "PDF workbook + MP3 audio",
+      "es": "Cuadernillo PDF + audios MP3"
+    },
+    "cover": "assets/workbooks/survival-vol04-travel-cover.webp"
+  },
+  {
+    "id": "SURVIVAL-V05",
+    "collection": "survival",
+    "level": "A1-A2",
+    "levels": [
+      "A1",
+      "A2"
+    ],
+    "number": 5,
+    "status": "on-request",
+    "title": {
+      "en": "At the Pharmacy",
+      "es": "En la farmacia"
+    },
+    "description": {
+      "en": "Ask for help, describe basic needs and understand simple questions at a pharmacy.",
+      "es": "Solicita ayuda, expresa necesidades básicas y comprende preguntas en una farmacia."
+    },
+    "subtitle": {
+      "en": "PDF workbook + MP3 audio",
+      "es": "Cuadernillo PDF + audios MP3"
+    },
+    "cover": "assets/workbooks/survival-vol05-pharmacy-cover.webp"
+  },
+  {
+    "id": "SURVIVAL-V06",
+    "collection": "survival",
+    "level": "A1-A2",
+    "levels": [
+      "A1",
+      "A2"
+    ],
+    "number": 6,
+    "status": "on-request",
+    "title": {
+      "en": "Renting a Home",
+      "es": "Rentar una vivienda"
+    },
+    "description": {
+      "en": "Ask about housing, rent, amenities and everyday arrangements.",
+      "es": "Pregunta por vivienda, renta, servicios y acuerdos cotidianos."
+    },
+    "subtitle": {
+      "en": "PDF workbook + MP3 audio",
+      "es": "Cuadernillo PDF + audios MP3"
+    },
+    "cover": "assets/workbooks/survival-vol06-renting-cover.webp"
+  }
+];

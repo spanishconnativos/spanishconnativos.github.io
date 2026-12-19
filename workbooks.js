@@ -2,7 +2,7 @@
 "use strict";
 const es=document.documentElement.lang==="es",lang=es?"es":"en";
 const tr=(en,sp)=>es?sp:en;
-const data=window.SCN_WORKBOOKS||[],config=window.SCN_PRICING;
+const data=window.SCN_WORKBOOKS||[],upcoming=window.SCN_SURVIVAL_WORKBOOKS||[],config=window.SCN_PRICING;
 const labels={listening:tr("Listening Workbooks","Comprensión auditiva"),reading:tr("Reading Workbooks","Lecturas por niveles"),bundles:tr("Workbook bundles","Paquetes")};
 const el=id=>document.getElementById(id);
 const shelf=el("bookshelf"),bundleShelf=el("bundle-shelf"),empty=el("catalog-empty"),count=el("catalog-count"),preview=el("book-preview"),coll=el("collection"),level=el("level"),search=el("catalog-search");
@@ -89,6 +89,20 @@ function card(item,phase){
  title=node("h3","",item.title[lang]),sub=node("p","book-subtitle",isBundle?tr("2 PDF workbooks · Student Edition","2 cuadernillos PDF · Edición del estudiante"):item.subtitle[lang]),desc=node("p","book-desc",item.description[lang]);
  info.append(label,title,sub,desc,priceBlock(item,isBundle?item.price:pricingBook(item),phase),actionButtons(item));c.append(cover,info);return c;
 }
+// Made-to-order titles use the shared promotional pricing schedule and request by email.
+function survivalCard(item,phase){
+ const c=node("article","book-card survival-card"),cover=node("div","book-cover");
+ cover.append(images(item));
+ const info=node("div","book-info"),status=node("p","survival-status",tr("Available by request","Disponible bajo solicitud"));
+ const label=node("p","book-label","A1–A2 · "+tr("Vol. ","Vol. ")+String(item.number).padStart(2,"0"));
+ const title=node("h3","",item.title[lang]),sub=node("p","book-subtitle",item.subtitle[lang]),desc=node("p","book-desc",item.description[lang]);
+ const actions=node("div","book-buttons"),a=node("a","button",tr("Request workbook","Solicitar cuadernillo"));
+ const subject="SCN — Workbook request — "+item.id+" — "+item.title[lang];
+ const price=config.individual.survival;
+ const msg=tr("Hello Aly! I would like to request "+item.title[lang]+" ("+item.id+"). I saw the price of "+money(amount(price,phase))+". Please confirm the price and estimated delivery before payment. Thank you!","¡Hola, Aly! Quiero solicitar "+item.title[lang]+" ("+item.id+"). Vi el precio de "+money(amount(price,phase))+". ¿Me confirmas el precio y el plazo de entrega antes del pago? ¡Gracias!");
+ a.href="mailto:"+publicEmail+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(msg);
+ actions.append(a);info.append(status,label,title,sub,desc,priceBlock(item,price,phase),actions);c.append(cover,info);return c;
+}
 const bundles=config.bundles.map(b=>{
  const members=b.levels.map(l=>data.find(book=>book.collection==="reading"&&book.level===l)).filter(Boolean);
  return {id:b.id,levels:b.levels,level:b.levels.join(" + "),collection:"bundles",title:b.title,description:b.desc,price:b,books:members,pages:members.reduce((s,v)=>s+v.pages,0)};
@@ -96,14 +110,17 @@ const bundles=config.bundles.map(b=>{
 function render(){
  const phase=phaseAt(Date.now());renderedPhase=phase;promotionBanner(phase);
  const q=search.value.toLocaleLowerCase(lang).trim(),l=level.value,c=coll.value;
- const hits=b=>!q||[b.title[lang],b.level,b.description[lang],b.collection].join(" ").toLocaleLowerCase(lang).includes(q);
- const singles=data.filter(b=>(c==="all"||b.collection===c)&&(l==="all"||b.level===l)&&hits(b));
- const packs=bundles.filter(b=>(c==="all"||c==="bundles")&&(l==="all"||b.levels.includes(l))&&hits(b));
- const singleSection=el("single-section"),bundleSection=el("bundles");
+ const hits=b=>!q||[b.title[lang],b.title.en,b.title.es,b.level,b.description[lang],b.collection].join(" ").toLocaleLowerCase(lang).includes(q);
+ const singles=data.filter(b=>(c==="all"||c==="available"||b.collection===c)&&(l==="all"||b.level===l)&&hits(b));
+ const packs=bundles.filter(b=>(c==="all"||c==="available"||c==="bundles")&&(l==="all"||b.levels.includes(l))&&hits(b));
+ const singleSection=el("single-section"),bundleSection=el("bundles"),survivalSection=el("survival-section"),survivalShelf=el("survival-shelf");
+ const prospects=upcoming.filter(b=>(c==="all"||c==="survival")&&(l==="all"||b.levels.includes(l))&&hits(b));
+ survivalSection.hidden=prospects.length===0;
+ survivalShelf.replaceChildren(...prospects.map(b=>survivalCard(b,phase)));
  singleSection.hidden=singles.length===0;bundleSection.hidden=packs.length===0;
  shelf.replaceChildren(...singles.map(b=>card(b,phase)));bundleShelf.replaceChildren(...packs.map(b=>card(b,phase)));
- empty.hidden=singles.length+packs.length!==0;
- const pieces=[];if(singles.length)pieces.push(singles.length+tr(singles.length===1?" workbook":" workbooks",singles.length===1?" cuadernillo":" cuadernillos"));
+ empty.hidden=singles.length+packs.length+prospects.length!==0;
+ const pieces=[];if(prospects.length)pieces.push(prospects.length+tr(prospects.length===1?" workbook by request":" workbooks by request",prospects.length===1?" cuadernillo bajo solicitud":" cuadernillos bajo solicitud"));if(singles.length)pieces.push(singles.length+tr(singles.length===1?" workbook":" workbooks",singles.length===1?" cuadernillo":" cuadernillos"));
  if(packs.length)pieces.push(packs.length+tr(packs.length===1?" bundle":" bundles",packs.length===1?" paquete":" paquetes"));
  count.textContent=pieces.join(" · ")||tr("No results","Sin resultados");
 }
@@ -111,7 +128,7 @@ coll.addEventListener("change",render);level.addEventListener("change",render);s
 if(previewMode)previewMode.addEventListener("change",render);
 el("reset-filters").addEventListener("click",()=>{coll.value="all";level.value="all";search.value="";render();coll.focus()});
 for(const a of document.querySelectorAll("[data-show-collection]"))a.addEventListener("click",()=>{coll.value=a.dataset.showCollection;level.value="all";search.value="";render()});
-const initial=new URLSearchParams(location.search).get("collection");if(["listening","reading","bundles"].includes(initial))coll.value=initial;
+const initial=new URLSearchParams(location.search).get("collection");if(["listening","reading","survival","available","bundles"].includes(initial))coll.value=initial;
 render();
 // Update an already-open page at date boundaries and whenever the tab regains focus.
 const refresh=()=>{if(phaseAt(Date.now())!==renderedPhase)render()};

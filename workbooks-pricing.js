@@ -14,6 +14,7 @@ window.SCN_PRICING = {
   },
   individual: {
     listening: { regular: 799, launch: 599 },
+    survival: { regular: 1499, launch: 999 },
     A1: { regular: 2499, launch: 1999 },
     A2: { regular: 2499, launch: 1999 },
     B1: { regular: 2999, launch: 2499 },
