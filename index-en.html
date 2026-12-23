@@ -1,7 +1,111 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Learn Mexican Spanish online with personalized private lessons, real conversation and authentic Mexican culture. Native teacher, levels A1–C2.">
 <title>Mexican Spanish Lessons Online | Spanish con Nativos</title>
+ <!-- Google Analytics - Spanish con Nativos -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'analytics_storage': 'denied',
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied'
+  });
+  function enableSCNAnalytics() {
+    if (window.scnAnalyticsEnabled) return;
+    window.scnAnalyticsEnabled = true;
+    gtag('consent', 'update', {
+      'analytics_storage': 'granted'
+    });
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-M6CF56VGQF';
+    document.head.appendChild(script);
+    gtag('js', new Date());
+    gtag('config', 'G-M6CF56VGQF');
+  }
+</script>
+  <!-- SCN Cookie Consent -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const key = 'scn_analytics_consent';
+  const banner = document.createElement('div');
+  banner.style.cssText = 'position:fixed;bottom:20px;left:20px;right:20px;max-width:440px;background:#10233F;color:white;padding:22px;border-radius:14px;z-index:99999;box-shadow:0 5px 25px #0003;font-family:Arial,sans-serif;';
 
+  banner.innerHTML = `
+    <strong style="color:#FFD447;font-size:19px;">
+      Spanish con Nativos
+    </strong>
+    <h3 style="color:white;margin:12px 0;">
+      Your privacy matters
+    </h3>
+    <p style="color:white;font-size:14px;">
+      We use optional Google Analytics cookies to understand
+      how visitors use our website and improve our services.
+      You can accept or decline these cookies.
+    </p>
+    <div style="display:flex;gap:10px;margin-top:15px;">
+      <button id="scnAccept" style="flex:1;background:#FFD447;color:#10233F;border:0;padding:12px;border-radius:7px;cursor:pointer;font-weight:bold;">
+        Accept
+      </button>
+      <button id="scnDecline" style="flex:1;background:white;color:#10233F;border:0;padding:12px;border-radius:7px;cursor:pointer;font-weight:bold;">
+        Decline
+      </button>
+    </div>
+  `;
+
+  document.body.appendChild(banner);
+
+  const settings = document.createElement('button');
+  settings.textContent = 'Cookie settings';
+  settings.style.cssText = 'display:block;margin:12px auto;padding:8px 14px;background:#10233F;color:white;border:0;border-radius:6px;cursor:pointer;font-size:12px;';
+  (document.querySelector('footer') || document.body).appendChild(settings);
+
+  function getConsent() {
+    try { return localStorage.getItem(key); }
+    catch (e) { return null; }
+  }
+
+  function saveConsent(value) {
+    try { localStorage.setItem(key, value); }
+    catch (e) {}
+  }
+
+  const consent = getConsent();
+  banner.hidden = consent !== null;
+
+  if (consent === 'accepted') {
+    enableSCNAnalytics();
+  }
+
+  document.getElementById('scnAccept').onclick = function () {
+    saveConsent('accepted');
+    banner.hidden = true;window['ga-disable-G-M6CF56VGQF'] = false;
+    enableSCNAnalytics();
+  };
+
+  document.getElementById('scnDecline').onclick = function () {
+    const wasEnabled = window.scnAnalyticsEnabled;
+    saveConsent('declined');
+    window['ga-disable-G-M6CF56VGQF'] = true;
+    gtag('consent', 'update', {
+      analytics_storage: 'denied'
+    });
+    document.cookie.split(';').forEach(function (item) {
+      const name = item.split('=')[0].trim();
+      if (name === '_ga' || name.startsWith('_ga_')) {
+        document.cookie = name + '=; Max-Age=0; path=/';
+      }
+    });
+    banner.hidden = true;
+    if (wasEnabled) location.reload();
+  };
+
+  settings.onclick = function () {
+    banner.hidden = false;
+  };
+});
+</script>
 <link rel="alternate" hreflang="es" href="https://spanishconnativos.github.io/">
 <link rel="alternate" hreflang="en" href="https://spanishconnativos.github.io/index-en.html">
 <link rel="canonical" href="https://spanishconnativos.github.io/index-en.html">
