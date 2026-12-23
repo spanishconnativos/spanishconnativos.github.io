@@ -10,3 +10,6 @@
 .nav-items .workbook-nav{font-weight:800}.nav-items .workbook-nav[aria-current="page"]{color:#9b1761;border-bottom:2px solid #d91470;padding-bottom:4px}
 
 .home-bookshelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center;padding:22px 12px;background:#ece9e0;border-radius:8px}.home-bookshelf img{width:100%;height:auto;aspect-ratio:850/1100;object-fit:contain;box-shadow:0 9px 17px #0a214433}
+
+/* SCN social links */
+.scn-social{background:#0a2144;color:#fff;padding:36px 0;text-align:center}.scn-social h2{color:#e4b946;margin:0 0 10px;font-size:clamp(22px,3vw,32px)}.scn-social p{max-width:660px;margin:0 auto 18px;line-height:1.6}.scn-social-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.scn-social-links a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:1px solid #e4b946;border-radius:5px;color:#fff;font-weight:700}.scn-social-links a:hover,.scn-social-links a:focus-visible{background:#e4b946;color:#0a2144}.scn-social-links svg{width:22px;height:22px;fill:currentColor}.scn-footer-social{display:flex;gap:14px;flex-wrap:wrap}.scn-footer-social a{text-decoration:underline}.scn-nav-social{white-space:nowrap}
