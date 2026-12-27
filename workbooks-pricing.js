@@ -22,6 +22,18 @@ window.SCN_PRICING = {
     C1: { regular: 3499, launch: 2999 },
     C2: { regular: 3499, launch: 2999 }
   },
+  // Independent offer for María. Does not reopen the December campaign.
+  productOffers: {
+    "B1B2-EP01": {
+      regular: 1199, launch: 899,
+      promotion: {
+        mode: "scheduled",
+        startsAt: "2027-01-03T00:00:00-06:00",
+        endsAt: "2027-01-10T00:00:00-06:00",
+        timeZone: "America/Mexico_City"
+      }
+    }
+  },
   bundles: [
     { id: "BEGINNER-PACK", levels: ["A1", "A2"], regular: 4499, launch: 3499,
       title: { en: "Beginner Pack", es: "Paquete Beginner" },

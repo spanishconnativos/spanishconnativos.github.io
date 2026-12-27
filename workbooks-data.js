@@ -67,6 +67,76 @@ window.SCN_WORKBOOKS = [
     }
   },
   {
+    "id": "A1-EP03",
+    "level": "A1",
+    "collection": "listening",
+    "number": 3,
+    "pages": 8,
+    "title": {
+      "en": "David Takes the Bus in Mexico",
+      "es": "David toma el camión en México"
+    },
+    "subtitle": {
+      "en": "Real-Life Mexican Spanish Listening Practice · Episode 03",
+      "es": "Comprensión auditiva en situaciones reales · Episodio 03"
+    },
+    "description": {
+      "en": "Follow David on his third day in Mexico as he takes a bus downtown. Practice asking about the route and fare, finding the right stop and getting around with confidence.",
+      "es": "Acompaña a David en su tercer día en México mientras toma el camión hacia el centro. Practica cómo preguntar por la ruta, el precio del pasaje y la parada correcta."
+    },
+    "cover": "assets/workbooks/a1-ep03-cover.webp",
+    "preview": "assets/workbooks/a1-ep03-preview.webp",
+    "features": {
+      "en": [
+        "12 bilingual vocabulary entries and the complete story transcript",
+        "Listening comprehension, word matching and ordering exercises with answer key",
+        "Real-life transportation phrases and speaking and writing practice"
+      ],
+      "es": [
+        "12 entradas de vocabulario bilingüe y transcripción completa",
+        "Comprensión auditiva, ejercicios de asociación y secuencia con solucionario",
+        "Frases de transporte y práctica oral y escrita"
+      ]
+    }
+  },
+  {
+    "id": "B1B2-EP01",
+    "level": "B1–B2",
+    "levels": [
+      "B1",
+      "B2"
+    ],
+    "collection": "listening",
+    "number": 1,
+    "pages": 14,
+    "title": {
+      "en": "New Year, New Goals",
+      "es": "Este año sí… ¿o otra vez lo mismo?"
+    },
+    "subtitle": {
+      "en": "María in Mexico · Real Mexican Spanish Listening Practice · Episode 01",
+      "es": "María en México · Práctica auditiva de español mexicano · Episodio 01"
+    },
+    "description": {
+      "en": "Follow María, a Mexican-American from California, as she arrives in Mexico City to reconnect with her roots and build confidence speaking Spanish. Discover everyday Mexican expressions through comprehensible input and real-life challenges.",
+      "es": "Acompaña a María, una mexicoamericana de California, en su llegada a la Ciudad de México para reconectar con sus raíces y ganar confianza al hablar español. Descubre expresiones mexicanas mediante input comprensible y retos vivenciales."
+    },
+    "cover": "assets/workbooks/b1b2-ep01-cover.webp",
+    "preview": "assets/workbooks/b1b2-ep01-preview.webp",
+    "features": {
+      "en": [
+        "Full story transcript, comprehension and interpretation tasks with answer key",
+        "Nine Mexican expressions with bilingual vocabulary, meaning, register and examples",
+        "Past tenses, conditional and conditional perfect in context; speaking and writing practice"
+      ],
+      "es": [
+        "Transcripción completa, retos de comprensión e interpretación y solucionario",
+        "Nueve expresiones mexicanas con vocabulario bilingüe, significado, registro y ejemplos",
+        "Tiempos del pasado, condicional y condicional perfecto en contexto; práctica oral y escrita"
+      ]
+    }
+  },
+  {
     "id": "A1-READ-V01",
     "level": "A1",
     "collection": "reading",

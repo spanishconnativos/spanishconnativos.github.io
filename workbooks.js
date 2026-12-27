@@ -15,7 +15,18 @@ const money=cents=>"$"+(cents/100).toFixed(2)+" USD";
 const datefmt=new Intl.DateTimeFormat(lang==="es"?"es-MX":"en-US",{day:"numeric",month:"long",year:"numeric",timeZone:promo.timeZone});
 const dateText=ms=>datefmt.format(new Date(ms));
 const promoDates=validSchedule?dateText(start)+" – "+dateText(end-1):"";
-const pricingBook=b=>config.individual[b.collection==="listening"?"listening":b.level];
+const productOffers=config.productOffers||{};
+const pricingBook=b=>productOffers[b.id]||config.individual[b.collection==="listening"?"listening":b.level];
+const productPromo=(id)=>productOffers[id]?.promotion;
+const dateRange=p=>({start:Date.parse(p.startsAt),end:Date.parse(p.endsAt)});
+function promotionPhase(p,now){
+ if(p.mode==="launch")return "active";
+ const {start:from,end:until}=dateRange(p);
+ if(p.mode!=="scheduled"||!Number.isFinite(from)||!Number.isFinite(until)||until<=from)return "regular";
+ return now<from?"upcoming":now<until?"active":"regular";
+}
+const phaseForBook=(book,globalPhase,now)=>productPromo(book.id)?promotionPhase(productPromo(book.id),now):globalPhase;
+const offerSignature=now=>[phaseAt(now),...Object.values(productOffers).map(x=>promotionPhase(x.promotion,now))].join("|");
 function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
 function phaseAt(now){
  if(previewMode&&previewMode.value!=="actual")return previewMode.value;
@@ -27,7 +38,15 @@ function amount(p,phase){return phase==="active"?p.launch:p.regular}
 let renderedPhase=null,lastPreviewButton=null;
 function promotionBanner(phase){
  const banner=el("promotion-banner"),title=el("promotion-title"),detail=el("promotion-detail");
- banner.hidden=phase==="regular";if(banner.hidden)return;
+ if(phase==="regular"){
+  const offer=productOffers["B1B2-EP01"],state=offer?promotionPhase(offer.promotion,Date.now()):"regular";
+  banner.hidden=state==="regular";if(banner.hidden)return;
+  const {start:from,end:until}=dateRange(offer.promotion);
+  title.textContent=state==="active"?tr("María in Mexico · Launch offer","María en México · Oferta de lanzamiento"):tr("Coming January 3 · María in Mexico","Próximamente 3 de enero · María en México");
+  detail.textContent=tr("B1–B2 Episode 01: ","B1–B2 Episodio 01: ")+money(offer.launch)+" · "+dateText(from)+" – "+dateText(until-1)+tr(" (Mexico City time)."," (hora de Ciudad de México).");
+  return;
+ }
+ banner.hidden=false;
  if(phase==="upcoming"){
   title.textContent=tr("Launch offer begins December 19","La oferta de lanzamiento comienza el 19 de diciembre");
   if(validSchedule)title.textContent=tr("Launch offer begins ","La oferta comienza el ")+dateText(start);
@@ -108,17 +127,17 @@ const bundles=config.bundles.map(b=>{
  return {id:b.id,levels:b.levels,level:b.levels.join(" + "),collection:"bundles",title:b.title,description:b.desc,price:b,books:members,pages:members.reduce((s,v)=>s+v.pages,0)};
 }).filter(b=>b.books.length===2);
 function render(){
- const phase=phaseAt(Date.now());renderedPhase=phase;promotionBanner(phase);
+ const now=Date.now(),phase=phaseAt(now);renderedPhase=offerSignature(now);promotionBanner(phase);
  const q=search.value.toLocaleLowerCase(lang).trim(),l=level.value,c=coll.value;
  const hits=b=>!q||[b.title[lang],b.title.en,b.title.es,b.level,b.description[lang],b.collection].join(" ").toLocaleLowerCase(lang).includes(q);
- const singles=data.filter(b=>(c==="all"||c==="available"||b.collection===c)&&(l==="all"||b.level===l)&&hits(b));
+ const singles=data.filter(b=>(c==="all"||c==="available"||b.collection===c)&&(l==="all"||b.level===l||(b.levels||[]).includes(l))&&hits(b));
  const packs=bundles.filter(b=>(c==="all"||c==="available"||c==="bundles")&&(l==="all"||b.levels.includes(l))&&hits(b));
  const singleSection=el("single-section"),bundleSection=el("bundles"),survivalSection=el("survival-section"),survivalShelf=el("survival-shelf");
  const prospects=upcoming.filter(b=>(c==="all"||c==="survival")&&(l==="all"||b.levels.includes(l))&&hits(b));
  survivalSection.hidden=prospects.length===0;
  survivalShelf.replaceChildren(...prospects.map(b=>survivalCard(b,phase)));
  singleSection.hidden=singles.length===0;bundleSection.hidden=packs.length===0;
- shelf.replaceChildren(...singles.map(b=>card(b,phase)));bundleShelf.replaceChildren(...packs.map(b=>card(b,phase)));
+ shelf.replaceChildren(...singles.map(b=>card(b,phaseForBook(b,phase,now))));bundleShelf.replaceChildren(...packs.map(b=>card(b,phase)));
  empty.hidden=singles.length+packs.length+prospects.length!==0;
  const pieces=[];if(prospects.length)pieces.push(prospects.length+tr(prospects.length===1?" workbook by request":" workbooks by request",prospects.length===1?" cuadernillo bajo solicitud":" cuadernillos bajo solicitud"));if(singles.length)pieces.push(singles.length+tr(singles.length===1?" workbook":" workbooks",singles.length===1?" cuadernillo":" cuadernillos"));
  if(packs.length)pieces.push(packs.length+tr(packs.length===1?" bundle":" bundles",packs.length===1?" paquete":" paquetes"));
@@ -129,8 +148,9 @@ if(previewMode)previewMode.addEventListener("change",render);
 el("reset-filters").addEventListener("click",()=>{coll.value="all";level.value="all";search.value="";render();coll.focus()});
 for(const a of document.querySelectorAll("[data-show-collection]"))a.addEventListener("click",()=>{coll.value=a.dataset.showCollection;level.value="all";search.value="";render()});
 const initial=new URLSearchParams(location.search).get("collection");if(["listening","reading","survival","available","bundles"].includes(initial))coll.value=initial;
+const initialLevel=new URLSearchParams(location.search).get("level");if(["A1","A2","B1","B2","C1","C2"].includes(initialLevel))level.value=initialLevel;
 render();
 // Update an already-open page at date boundaries and whenever the tab regains focus.
-const refresh=()=>{if(phaseAt(Date.now())!==renderedPhase)render()};
+const refresh=()=>{if(offerSignature(Date.now())!==renderedPhase)render()};
 setInterval(refresh,15000);window.addEventListener("focus",refresh);document.addEventListener("visibilitychange",refresh);
 })();
